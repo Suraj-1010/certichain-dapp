@@ -1,0 +1,30 @@
+{
+  "name": "certichain-dapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CertiChain — Full-Stack Verifiable Credentials & Certificate Registry dApp (Sepolia + IPFS + Next.js)",
+  "scripts": {
+    "install:all": "npm --prefix packages/contracts install && npm --prefix packages/frontend install",
+    "compile": "npm --prefix packages/contracts run compile",
+    "test": "npm --prefix packages/contracts run test",
+    "chain": "npm --prefix packages/contracts run node",
+    "deploy:local": "npm --prefix packages/contracts run deploy:local",
+    "deploy:sepolia": "npm --prefix packages/contracts run deploy:sepolia",
+    "dev": "npm --prefix packages/frontend run dev",
+    "build": "npm --prefix packages/frontend run build",
+    "lint": "npm --prefix packages/frontend run lint"
+  },
+  "keywords": [
+    "blockchain",
+    "dapp",
+    "solidity",
+    "hardhat",
+    "nextjs",
+    "wagmi",
+    "viem",
+    "ipfs",
+    "verifiable-credentials",
+    "sepolia"
+  ],
+  "license": "MIT"
+}

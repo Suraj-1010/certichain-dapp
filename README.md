@@ -151,7 +151,7 @@ Runs all **13 automated unit & integration tests** covering `AccessControl`, iss
 
 ---
 
-## 7. Team Organization (6 Members)
+## 7. Team Organization (7 Members)
 
 | Member | Role | Primary Ownership |
 | :--- | :--- | :--- |

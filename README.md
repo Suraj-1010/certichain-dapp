@@ -155,9 +155,10 @@ Runs all **13 automated unit & integration tests** covering `AccessControl`, iss
 
 | Member | Role | Primary Ownership |
 | :--- | :--- | :--- |
-| **Member 1** | Smart Contract Lead 1 | `CredentialRegistry.sol` role hierarchy, issuer directory, & `Pausable` controls |
-| **Member 2** | Smart Contract Lead 2 | Single/batch credential issuance, revocation audit trail, & hash verification views |
-| **Member 3** | Testing & Security Lead | `CredentialRegistry.test.ts` 13-test suite, gas checks, & `deploy.ts` / `seed-demo.ts` |
-| **Member 4** | Frontend & Web3 Engineer 1 | `Navbar.tsx`, `IssuePanel.tsx`, `GovernancePanel.tsx`, & `TransactionBanner.tsx` UX |
-| **Member 5** | Frontend & Web3 Engineer 2 | `VerifyPanel.tsx`, `PortfolioPanel.tsx`, `EventAuditFeed.tsx`, & `hash.ts` |
-| **Member 6** | Architecture & Docs Lead | `/api/ipfs/route.ts` off-chain storage, `README.md`, Vercel deploy, & 10-min Pitch Deck |
+| **Sah Suraj Kumar** | Smart Contract Lead 1 | `CredentialRegistry.sol` role hierarchy, issuer directory, & `Pausable` controls |
+| **Yadav Rajmani** | Smart Contract Lead 2 | Single/batch credential issuance, revocation audit trail, & hash verification views |
+| **Adhikari Santosh** | Testing & Security Lead | `CredentialRegistry.test.ts` 13-test suite, gas checks, & `deploy.ts` / `seed-demo.ts` |
+| **Giri Om Prakash** | Frontend & Web3 Engineer 1 | `Navbar.tsx`, `IssuePanel.tsx`, `GovernancePanel.tsx`, & `TransactionBanner.tsx` UX |
+| **Shrestha Roman** | Frontend & Web3 Engineer 2 | `VerifyPanel.tsx`, `PortfolioPanel.tsx`, `EventAuditFeed.tsx`, & `hash.ts` |
+| **Thapa Sugam** | Architecture & Docs Lead | `/api/ipfs/route.ts` off-chain storage, `README.md`, Vercel deploy, & 10-min Pitch Deck |
+| **Rai Simana** | Architecture & Docs Lead | `/api/ipfs/route.ts` off-chain storage, `README.md`, Vercel deploy, & 10-min Pitch Deck |

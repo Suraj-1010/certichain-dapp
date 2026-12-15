@@ -213,6 +213,12 @@ contract CredentialRegistry is AccessControl, Pausable {
         string calldata credentialTitle,
         uint64 expiresAt
     ) external onlyRole(ISSUER_ROLE) whenNotPaused returns (uint256 credentialId) {
+
+        // Validate certificate title
+        require(
+            bytes(credentialTitle).length > 0,
+            "Credential title cannot be empty"
+        );
         credentialId = _issueSingle(
             recipient,
             documentHash,

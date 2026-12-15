@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAccount, usePublicClient } from "wagmi";
 import { isAddress } from "viem";
 import { Award, Copy, Search } from "lucide-react";
@@ -29,27 +29,38 @@ export function PortfolioPanel({
   const { targetChainId, contractAddress, hasDeployedBytecode } = useRegistrySettings();
   const publicClient = usePublicClient({ chainId: targetChainId });
 
-  const [lookupWallet, setLookupWallet] = useState(address || "");
+  const [lookupWallet, setLookupWallet] = useState<string>(address || "");
   const [items, setItems] = useState<PortfolioItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
+  // Only the most recent request may update the screen.
+  const latestRequest = useRef(0);
+
+  // Follow the connected wallet, including when the user switches accounts.
+  useEffect(() => {
+    if (address) setLookupWallet(address);
+  }, [address]);
 
   useEffect(() => {
-    if (address && !lookupWallet) {
-      setLookupWallet(address);
-    }
-  }, [address, lookupWallet]);
-
-  useEffect(() => {
-    if (lookupWallet && isAddress(lookupWallet) && hasDeployedBytecode) {
-      void fetchPortfolio(lookupWallet as `0x${string}`);
+    const holder = lookupWallet.trim();
+    if (isAddress(holder) && hasDeployedBytecode) {
+      void fetchPortfolio(holder);
+    } else {
+      latestRequest.current += 1;
+      setItems([]);
+      setError(null);
+      setIsLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lookupWallet, targetChainId, contractAddress, hasDeployedBytecode]);
 
   async function fetchPortfolio(holder: `0x${string}`) {
     if (!publicClient || !hasDeployedBytecode) return;
+    const request = ++latestRequest.current;
     setIsLoading(true);
+    setError(null);
+    setItems([]);
     try {
       const ids = (await publicClient.readContract({
         address: contractAddress,
@@ -73,23 +84,29 @@ export function PortfolioPanel({
             documentHash: res[3].documentHash,
             ipfsCid: res[3].ipfsCid,
             issuerAddress: res[3].issuer,
-            issuerName: res[4].name || "Authorized Institution",
+            issuerName: res[4].name || "Unnamed issuer",
             issuedAt: res[3].issuedAt,
           } satisfies PortfolioItem;
         })
       );
-      setItems(resolved.reverse());
+      if (request === latestRequest.current) setItems(resolved.reverse());
     } catch {
-      setItems([]);
+      if (request === latestRequest.current) {
+        setError("Could not load credentials. Check your network and contract address, then try again.");
+      }
     } finally {
-      setIsLoading(false);
+      if (request === latestRequest.current) setIsLoading(false);
     }
   }
 
   const copyDigest = async (hash: string) => {
-    await navigator.clipboard.writeText(hash);
-    setCopiedHash(hash);
-    setTimeout(() => setCopiedHash(null), 1800);
+    try {
+      await navigator.clipboard.writeText(hash);
+      setCopiedHash(hash);
+      setTimeout(() => setCopiedHash(null), 1800);
+    } catch {
+      setError("Could not copy the hash. Your browser blocked clipboard access.");
+    }
   };
 
   return (
@@ -97,8 +114,11 @@ export function PortfolioPanel({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (isAddress(lookupWallet.trim())) {
-            void fetchPortfolio(lookupWallet.trim() as `0x${string}`);
+          const holder = lookupWallet.trim();
+          if (isAddress(holder)) {
+            void fetchPortfolio(holder);
+          } else {
+            setError("Enter a valid 0x wallet address.");
           }
         }}
         className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-200 bg-white p-4"
@@ -124,6 +144,12 @@ export function PortfolioPanel({
         </button>
       </form>
 
+      {error && (
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+          {error}
+        </p>
+      )}
+
       {isLoading ? (
         <div role="status" aria-busy="true" className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[1, 2].map((n) => (
@@ -131,15 +157,17 @@ export function PortfolioPanel({
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-lg border border-slate-200 bg-white py-12 text-center">
-          <Award className="mx-auto h-9 w-9 text-slate-300" aria-hidden="true" />
-          <h3 className="mt-2 text-sm font-semibold text-slate-800">
-            No Credentials Found for This Wallet
-          </h3>
-          <p className="mt-1 text-xs text-slate-500">
-            Connect a graduate wallet or inspect a demo recipient address after issuing credentials.
-          </p>
-        </div>
+        !error && (
+          <div className="rounded-lg border border-slate-200 bg-white py-12 text-center">
+            <Award className="mx-auto h-9 w-9 text-slate-300" aria-hidden="true" />
+            <h3 className="mt-2 text-sm font-semibold text-slate-800">
+              No Credentials Found for This Wallet
+            </h3>
+            <p className="mt-1 text-xs text-slate-500">
+              Connect a graduate wallet or inspect a demo recipient address after issuing credentials.
+            </p>
+          </div>
+        )
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {items.map((item) => (

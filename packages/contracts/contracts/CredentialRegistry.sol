@@ -440,10 +440,11 @@ contract CredentialRegistry is AccessControl, Pausable {
             return (true, false, "REVOKED", credential, issuerProfile);
         }
 
-        if (credential.expiresAt != 0 && block.timestamp > credential.expiresAt) {
+        // Check whether the credential has expired
+        if (
+            credential.expiresAt != 0 &&
+            block.timestamp >= credential.expiresAt
+        ) {
             return (true, false, "EXPIRED", credential, issuerProfile);
         }
-
-        return (true, true, "VALID", credential, issuerProfile);
-    }
 }

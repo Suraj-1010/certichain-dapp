@@ -402,7 +402,7 @@ export const DEFAULT_ADDRESSES: Record<number, `0x${string}`> = {
     "0x5FbDB2315678afecb367f032d93F642f64180aa3") as `0x${string}`,
   // Sepolia Testnet contract address (set via .env or UI Contract Config modal)
   11155111: (process.env.NEXT_PUBLIC_SEPOLIA_CONTRACT_ADDRESS ||
-    "0x0000000000000000000000000000000000000000") as `0x${string}`,
+    "0x00a91ff48c31B158A78051DAd83fB4F16aF9bFF3") as `0x${string}`,
 };
 
 export const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000" as const;

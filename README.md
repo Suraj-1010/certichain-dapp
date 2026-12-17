@@ -62,8 +62,8 @@ flowchart LR
 | Environment | Network / Chain ID | Address / URL |
 | :--- | :--- | :--- |
 | **Local Development** | Hardhat (`31337`) | `0x5FbDB2315678afecb367f032d93F642f64180aa3` |
-| **Public Testnet** | Ethereum Sepolia (`11155111`) | *Update after running `npm run deploy:sepolia` (saved automatically to `packages/contracts/deployments/sepolia.json`)* |
-| **Live Frontend Demo** | Vercel / Netlify | *Add deployed Vercel URL here* |
+| **Public Testnet** | Ethereum Sepolia (`11155111`) | [`0x00a91ff48c31B158A78051DAd83fB4F16aF9bFF3`](https://sepolia.etherscan.io/address/0x00a91ff48c31B158A78051DAd83fB4F16aF9bFF3) |
+| **Live Frontend Demo** | Vercel Production | [https://certichain-dapp-delta.vercel.app](https://certichain-dapp-delta.vercel.app) |
 
 ---
 

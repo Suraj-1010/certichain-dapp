@@ -12,9 +12,17 @@ async function main() {
   const deploymentFile = path.join(__dirname, "..", "deployments", `${network.name}.json`);
   let contractAddress = process.env.CONTRACT_ADDRESS || "";
 
-  if (!contractAddress && fs.existsSync(deploymentFile)) {
+    if (!contractAddress && fs.existsSync(deploymentFile)) {
     const data = JSON.parse(fs.readFileSync(deploymentFile, "utf-8"));
-    contractAddress = data.contractAddress;
+    const savedAddress = data.contractAddress;
+
+    // A local chain reset can leave the saved address pointing to an empty account.
+    if (typeof savedAddress === "string" && ethers.isAddress(savedAddress)) {
+      const code = await ethers.provider.getCode(savedAddress);
+      if (code !== "0x") {
+        contractAddress = savedAddress;
+      }
+    }
   }
 
   if (!contractAddress) {
